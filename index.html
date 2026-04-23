@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Atelier Nova — Independent Developer & Designer</title>
+<meta name="description" content="Editorial portfolio of a full-stack developer designing thoughtful, human interfaces for studios and startups." />
+<meta property="og:title" content="Atelier Nova — Independent Developer & Designer" />
+<meta property="og:description" content="Editorial portfolio of a full-stack developer designing thoughtful, human interfaces." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@500;700&display=swap" />
+<style>
+  :root{
+    --paper:#f5f1ea;
+    --paper-2:#ece6db;
+    --ink:#1c1a17;
+    --ink-soft:#3a3631;
+    --muted:#7a7268;
+    --line:#d8d0c2;
+    --terracotta:#c66a45;
+    --sage:#7a8a6b;
+    --gold:#c89a3c;
+    --shadow-soft:0 20px 50px -25px rgba(28,26,23,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter Tight",system-ui,sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      radial-gradient(rgba(28,26,23,.04) 1px,transparent 1px);
+    background-size:22px 22px;
+  }
+  .display{font-family:"Fraunces",serif;font-weight:400;letter-spacing:-.02em;line-height:1.05}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .script{font-family:"Caveat",cursive;color:var(--terracotta)}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+  a{color:inherit;text-decoration:none}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(245,241,234,.72);
+    border-bottom:1px solid var(--line);
+    transform:translateY(-30px);opacity:0;
+    animation:slideDown .8s .1s ease forwards;
+  }
+  @keyframes slideDown{to{transform:none;opacity:1}}
+  nav .row{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1180px;margin:0 auto}
+  nav .brand{font-family:"Fraunces",serif;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  nav .brand i{color:var(--terracotta);font-style:italic;font-weight:400}
+  nav ul{display:none;gap:36px;list-style:none;align-items:baseline}
+  @media(min-width:780px){nav ul{display:flex}}
+  nav ul li{display:flex;gap:6px;align-items:baseline;font-size:14px}
+  nav ul li span{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--muted);opacity:.7}
+  nav ul li a{color:var(--ink-soft);position:relative;transition:color .25s}
+  nav ul li a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--terracotta);transition:width .3s}
+  nav ul li a:hover{color:var(--ink)}
+  nav ul li a:hover::after{width:100%}
+  nav .cta{padding:9px 18px;border-radius:999px;background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;transition:background .25s}
+  nav .cta:hover{background:var(--terracotta)}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 80px;position:relative;overflow:hidden}
+  .hero .grid{display:grid;grid-template-columns:1fr;gap:60px;align-items:center}
+  @media(min-width:900px){.hero .grid{grid-template-columns:1.2fr 1fr;gap:80px}}
+  .hero h1{font-size:clamp(48px,8vw,108px);margin:24px 0 28px}
+  .hero h1 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .hero h1 .accent{position:relative;display:inline-block}
+  .hero h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:10px;background:var(--gold);opacity:.35;z-index:-1;border-radius:2px}
+  .hero p.lede{font-size:19px;color:var(--ink-soft);max-width:520px;margin-bottom:36px;line-height:1.65}
+  .hero .meta{display:flex;align-items:center;gap:18px;margin-bottom:8px}
+  .hero .meta .dot{width:7px;height:7px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px rgba(122,138,107,.18)}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:500;font-size:14px;transition:transform .25s, background .25s, color .25s}
+  .btn-primary{background:var(--ink);color:var(--paper)}
+  .btn-primary:hover{background:var(--terracotta);transform:translateY(-2px)}
+  .btn-ghost{color:var(--ink-soft);border-bottom:1px solid var(--ink);border-radius:0;padding:6px 0}
+  .btn-ghost:hover{color:var(--terracotta);border-color:var(--terracotta)}
+  .hero .scribble{font-family:"Caveat",cursive;color:var(--terracotta);font-size:22px;transform:rotate(-4deg);display:inline-block;margin-left:10px}
+
+  /* HERO ART (CSS shape replacing 3D) */
+  .art{
+    position:relative;aspect-ratio:1/1;max-width:520px;justify-self:center;width:100%;
+  }
+  .blob{
+    position:absolute;inset:8%;border-radius:46% 54% 60% 40% / 55% 42% 58% 45%;
+    background:radial-gradient(circle at 30% 30%,#e08a65,#c66a45 55%,#8a3f25);
+    box-shadow:
+      inset -30px -40px 80px rgba(0,0,0,.25),
+      inset 20px 20px 60px rgba(255,220,200,.4),
+      0 40px 80px -30px rgba(198,106,69,.5);
+    animation:morph 12s ease-in-out infinite, floaty 7s ease-in-out infinite;
+  }
+  .blob.b2{
+    inset:22%;opacity:.55;
+    background:radial-gradient(circle at 70% 30%,#c89a3c,#7a8a6b);
+    animation:morph 9s ease-in-out infinite reverse, floaty 6s ease-in-out infinite reverse;
+    mix-blend-mode:multiply;
+  }
+  .ring{position:absolute;inset:0;border:1px dashed var(--line);border-radius:50%;animation:spin 60s linear infinite}
+  .ring.r2{inset:-8%;border-style:solid;border-color:rgba(28,26,23,.08);animation-duration:90s;animation-direction:reverse}
+  .art .label{position:absolute;bottom:-10px;left:0;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+  .art .label.r{left:auto;right:0;top:-10px;bottom:auto}
+  @keyframes morph{
+    0%,100%{border-radius:46% 54% 60% 40% / 55% 42% 58% 45%}
+    33%{border-radius:62% 38% 42% 58% / 45% 60% 40% 55%}
+    66%{border-radius:40% 60% 55% 45% / 60% 45% 55% 40%}
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* SECTIONS */
+  section{padding:120px 0;position:relative}
+  .section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:60px;flex-wrap:wrap}
+  .section-head .num{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--terracotta);text-transform:uppercase}
+  .section-head h2{font-family:"Fraunces",serif;font-size:clamp(36px,5vw,64px);font-weight:400;letter-spacing:-.02em;line-height:1.05;flex:1 1 auto}
+  .section-head h2 em{font-style:italic;color:var(--terracotta);font-weight:300}
+  .hr-line{height:1px;background:var(--line);margin:0 0 60px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:48px}
+  @media(min-width:900px){.about-grid{grid-template-columns:1fr 1fr;gap:80px}}
+  .about-grid p{font-size:17px;color:var(--ink-soft);margin-bottom:18px;line-height:1.75}
+  .about-grid .col-side{font-family:"Fraunces",serif;font-size:28px;line-height:1.4;color:var(--ink);font-style:italic;border-left:2px solid var(--terracotta);padding:8px 0 8px 28px}
+  .about-grid .col-side .script{display:block;font-size:32px;font-style:normal;margin-top:18px}
+
+  /* PROJECTS */
+  .proj-list{display:grid;gap:0;border-top:1px solid var(--line)}
+  .proj{display:grid;grid-template-columns:80px 1fr auto;align-items:baseline;gap:20px;padding:36px 0;border-bottom:1px solid var(--line);transition:padding .3s, background .3s;cursor:pointer}
+  .proj:hover{padding-left:14px;background:linear-gradient(90deg,rgba(198,106,69,.06),transparent 60%)}
+  .proj .num{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.18em}
+  .proj h3{font-family:"Fraunces",serif;font-weight:400;font-size:clamp(26px,3.5vw,40px);line-height:1.1;margin-bottom:10px}
+  .proj h3 em{color:var(--terracotta);font-style:italic;font-weight:300}
+  .proj p{font-size:15px;color:var(--ink-soft);max-width:600px}
+  .proj .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .proj .tags span{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+  .proj .year{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);align-self:start;padding-top:6px}
+
+  /* SKILLS */
+  .skills{background:var(--paper-2);margin:0 -100vw;padding:120px 100vw}
+  .skills-grid{display:grid;grid-template-columns:1fr;gap:30px}
+  @media(min-width:680px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.skills-grid{grid-template-columns:repeat(3,1fr)}}
+  .skill-card{background:var(--paper);border:1px solid var(--line);padding:32px;border-radius:14px;box-shadow:var(--shadow-soft);transition:transform .35s, box-shadow .35s}
+  .skill-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(28,26,23,.35)}
+  .skill-card .icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--terracotta),var(--gold));display:flex;align-items:center;justify-content:center;color:var(--paper);font-family:"Fraunces",serif;font-size:22px;font-style:italic;margin-bottom:18px}
+  .skill-card h3{font-family:"Fraunces",serif;font-size:24px;font-weight:500;margin-bottom:10px}
+  .skill-card p{font-size:14px;color:var(--ink-soft);margin-bottom:18px;line-height:1.65}
+  .skill-card ul{list-style:none}
+  .skill-card li{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:6px 0;border-top:1px dashed var(--line)}
+  .skill-card li:first-child{border-top:0}
+
+  /* CONTACT */
+  .contact-wrap{text-align:center;max-width:780px;margin:0 auto}
+  .contact-wrap .script{font-size:36px;display:block;margin-bottom:16px}
+  .contact-wrap h2{font-family:"Fraunces",serif;font-size:clamp(48px,7vw,96px);font-weight:300;line-height:1.05;margin-bottom:30px;letter-spacing:-.02em}
+  .contact-wrap h2 em{font-style:italic;color:var(--terracotta)}
+  .contact-wrap p{font-size:18px;color:var(--ink-soft);margin-bottom:40px}
+  .contact-wrap .email{font-family:"Fraunces",serif;font-size:clamp(24px,3vw,36px);font-style:italic;border-bottom:1px solid var(--ink);padding-bottom:6px;transition:color .25s, border-color .25s}
+  .contact-wrap .email:hover{color:var(--terracotta);border-color:var(--terracotta)}
+  .contact-wrap .socials{margin-top:50px;display:flex;justify-content:center;gap:30px;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .contact-wrap .socials a{transition:color .2s}
+  .contact-wrap .socials a:hover{color:var(--terracotta)}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease, transform .9s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* PARALLAX */
+  .parallax{will-change:transform}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="row">
+    <a href="#" class="brand">Atelier <i>Nova</i></a>
+    <ul>
+      <li><span>01</span><a href="#about">Studio</a></li>
+      <li><span>02</span><a href="#projects">Work</a></li>
+      <li><span>03</span><a href="#skills">Craft</a></li>
+      <li><span>04</span><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="cta">Say hello →</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container grid">
+    <div>
+      <div class="meta reveal">
+        <span class="dot"></span>
+        <span class="mono">Independent · Available Q3 2026</span>
+      </div>
+      <h1 class="display reveal">
+        Crafting <em>quiet</em><br/>
+        <span class="accent">interfaces</span> with<br/>
+        intention.
+      </h1>
+      <p class="lede reveal">
+        I'm a full-stack developer & designer building thoughtful, human-centered
+        products for studios and startups who care about the details.
+        <span class="script">— since 2017</span>
+      </p>
+      <div class="actions reveal">
+        <a href="#projects" class="btn btn-primary">View selected work →</a>
+        <a href="#contact" class="btn btn-ghost">Start a project</a>
+      </div>
+    </div>
+    <div class="art parallax" data-speed="0.15">
+      <div class="ring r2"></div>
+      <div class="ring"></div>
+      <div class="blob"></div>
+      <div class="blob b2"></div>
+      <span class="label">Object · 001</span>
+      <span class="label r">2026</span>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="num">01 — Studio</span>
+      <h2 class="display">A small studio for <em>thoughtful</em> software.</h2>
+    </div>
+    <div class="hr-line"></div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p>Atelier Nova is the independent practice of a developer who treats
+        interfaces like editorial design — every line, weight, and pause
+        considered. I work with a handful of clients each year, end-to-end,
+        from first sketch to last deploy.</p>
+        <p>My favourite projects sit at the intersection of beautiful typography,
+        unfussy interaction, and code that ages well. I write TypeScript, lean
+        on React and the modern web platform, and ship without ceremony.</p>
+        <p>Previously: design engineer at a Brooklyn studio, freelance for
+        cultural institutions, and a brief detour into print.</p>
+      </div>
+      <div class="col-side reveal">
+        "Software, at its best, gets out of the way and leaves a feeling
+        behind."
+        <span class="script">— working principle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="num">02 — Selected Work</span>
+      <h2 class="display">Recent <em>collaborations</em>.</h2>
+    </div>
+    <div class="proj-list">
+      <a class="proj reveal" href="#">
+        <span class="num">/01</span>
+        <div>
+          <h3>Meridian — a <em>quiet</em> reading app</h3>
+          <p>End-to-end design and engineering of a long-form reading client with offline sync, annotations, and a typography-first interface.</p>
+          <div class="tags"><span>iOS · Web</span><span>SwiftUI</span><span>TypeScript</span></div>
+        </div>
+        <span class="year">2025</span>
+      </a>
+      <a class="proj reveal" href="#">
+        <span class="num">/02</span>
+        <div>
+          <h3>Folio — an <em>editorial</em> CMS</h3>
+          <p>Built a writer-centric CMS for an independent magazine, with a custom block editor and Git-backed content history.</p>
+          <div class="tags"><span>Next.js</span><span>Postgres</span><span>Editor</span></div>
+        </div>
+        <span class="year">2024</span>
+      </a>
+      <a class="proj reveal" href="#">
+        <span class="num">/03</span>
+        <div>
+          <h3>North Studio — <em>brand</em> & site</h3>
+          <p>Visual identity and bespoke site for an architecture studio in Oslo. Print-influenced, fully bespoke front-end, no templates.</p>
+          <div class="tags"><span>Identity</span><span>Astro</span><span>Motion</span></div>
+        </div>
+        <span class="year">2024</span>
+      </a>
+      <a class="proj reveal" href="#">
+        <span class="num">/04</span>
+        <div>
+          <h3>Hours — a <em>gentler</em> time tracker</h3>
+          <p>Personal product. A timer that respects your attention: no notifications, no streaks, no dashboards. Just hours, kept honestly.</p>
+          <div class="tags"><span>SaaS</span><span>Stripe</span><span>SwiftUI</span></div>
+        </div>
+        <span class="year">2023</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="skills">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="num">03 — Craft</span>
+      <h2 class="display">A small set of <em>well-worn</em> tools.</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="icon">A</div>
+        <h3>Interface design</h3>
+        <p>Typography-led product design with a soft spot for editorial layouts and gentle motion.</p>
+        <ul><li>Figma</li><li>Type systems</li><li>Design tokens</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">B</div>
+        <h3>Frontend engineering</h3>
+        <p>Modern React, accessible by default, fast on mid-range devices, kind to future maintainers.</p>
+        <ul><li>TypeScript · React</li><li>Next.js · Astro</li><li>Tailwind · CSS</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">C</div>
+        <h3>Backend & data</h3>
+        <p>Pragmatic backends — Postgres, Edge functions, queues — sized to the problem, not the trend.</p>
+        <ul><li>Node · Postgres</li><li>Supabase · Cloudflare</li><li>tRPC · REST</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">D</div>
+        <h3>Motion & detail</h3>
+        <p>Considered transitions and micro-interactions that reward attention without demanding it.</p>
+        <ul><li>Framer Motion</li><li>GSAP</li><li>CSS animations</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">E</div>
+        <h3>Identity & type</h3>
+        <p>Light branding work for digital-first studios — wordmarks, type pairings, basic systems.</p>
+        <ul><li>Wordmarks</li><li>Type pairing</li><li>Style guides</li></ul>
+      </div>
+      <div class="skill-card reveal">
+        <div class="icon">F</div>
+        <h3>Strategy & ship</h3>
+        <p>Help with scoping, prioritising, and shipping the smallest version that's actually good.</p>
+        <ul><li>Scope shaping</li><li>Roadmaps</li><li>Launch support</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container contact-wrap">
+    <span class="script reveal">let's make something —</span>
+    <h2 class="display reveal">Have a <em>project</em> in mind?</h2>
+    <p class="reveal">I take on a small number of engagements each quarter. If you're working on something thoughtful, I'd love to hear about it.</p>
+    <a class="email reveal" href="mailto:hello@ateliernova.studio">hello@ateliernova.studio</a>
+    <div class="socials reveal">
+      <a href="#">Are.na</a><a href="#">GitHub</a><a href="#">Read.cv</a><a href="#">Email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%">
+    <span>© 2026 Atelier Nova</span>
+    <span>Brooklyn · Lisbon · Remote</span>
+    <span>Crafted with care</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Parallax for hero art
+  const parallaxEls = document.querySelectorAll('.parallax');
+  let ticking = false;
+  function onScroll(){
+    if (ticking) return;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      parallaxEls.forEach(el => {
+        const s = parseFloat(el.dataset.speed || '0.1');
+        el.style.transform = `translate3d(0, ${y * s}px, 0)`;
+      });
+      ticking = false;
+    });
+    ticking = true;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Smooth nav highlighting (simple)
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        const t = document.querySelector(id);
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
